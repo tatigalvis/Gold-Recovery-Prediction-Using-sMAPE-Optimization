@@ -1,4 +1,102 @@
-.recovery
+🏭 Gold Recovery Optimization Project
+📌 Project Overview
+
+This project focuses on predicting gold recovery efficiency during an industrial purification process.
+
+The dataset contains real production parameters measured at different purification stages. The objective is to:
+
+Validate raw industrial data
+
+Analyze metal concentration behavior across stages
+
+Detect and remove anomalies
+
+Train predictive models
+
+Optimize performance using a custom evaluation metric (sMAPE)
+
+The final goal is to build a robust regression model capable of accurately predicting recovery rates in a real-world production environment.
+
+📂 Dataset Description
+
+The project uses three datasets:
+
+gold_recovery_train.csv — training dataset
+
+gold_recovery_test.csv — test dataset
+
+gold_recovery_full.csv — full dataset (train + test with all features)
+
+Key Characteristics
+
+Indexed by date and time
+
+Time-adjacent parameters tend to be similar
+
+Some features in training set are unavailable in test set
+
+Test set does NOT contain target variables
+
+🔎 1. Data Preparation
+1.1 Data Exploration
+
+Loaded datasets
+
+Verified structure and data types
+
+Checked for missing values
+
+Confirmed time indexing
+
+Compared train/test feature availability
+
+1.2 Recovery Formula Validation
+
+Recovery was recalculated using the formula:
+
+𝑅
+𝑒
+𝑐
+𝑜
+𝑣
+𝑒
+𝑟
+𝑦
+=
+(
+𝐶
+∗
+(
+𝐹
+−
+𝑇
+)
+)
+/
+(
+𝐹
+∗
+(
+𝐶
+−
+𝑇
+)
+)
+∗
+100
+Recovery=(C∗(F−T))/(F∗(C−T))∗100
+
+Where:
+
+F = feed concentration
+
+C = concentrate concentration
+
+T = tailings concentration
+
+To validate correctness:
+
+Recalculated recovery for rougher.output.recovery
 
 Computed MAE between calculated and provided values
 
